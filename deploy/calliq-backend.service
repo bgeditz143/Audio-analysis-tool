@@ -1,0 +1,15 @@
+[Unit]
+Description=CallIQ FastAPI backend (uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/calliq/backend
+# pydantic-settings reads .env from WorkingDirectory automatically.
+ExecStart=/opt/calliq/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

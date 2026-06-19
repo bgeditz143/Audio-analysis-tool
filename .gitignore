@@ -1,0 +1,27 @@
+# Secrets
+backend/.env
+.env
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Stray root npm files (frontend has its own)
+/package-lock.json
+/node_modules/
+
+# Node / Next
+frontend/node_modules/
+frontend/.next/
+frontend/build2.log
+
+# Logs & artifacts
+backend/*.log
+frontend/*.log
+backend/sample_call.*
+
+# Local test audio (real voice recordings — not for the repo)
+TEST AUDIO/
+

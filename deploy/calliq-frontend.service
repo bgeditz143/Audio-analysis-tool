@@ -1,0 +1,17 @@
+[Unit]
+Description=CallIQ Next.js frontend
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/calliq/frontend
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# Runs the production build (next start). Run `npm run build` BEFORE starting.
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

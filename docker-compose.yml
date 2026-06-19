@@ -1,0 +1,35 @@
+services:
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: ["mongodata:/data/db"]
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+
+  api:
+    build: ./backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    env_file: [.env]
+    depends_on: [mongo, redis]
+    ports: ["8000:8000"]
+    volumes: ["./backend:/app"]
+
+  worker:
+    build: ./backend
+    command: celery -A app.workers.celery_app.celery worker --loglevel=info
+    env_file: [.env]
+    depends_on: [mongo, redis]
+    volumes: ["./backend:/app"]
+
+  frontend:
+    build: ./frontend
+    command: npm run dev
+    depends_on: [api]
+    ports: ["3000:3000"]
+    volumes: ["./frontend:/app", "/app/node_modules"]
+
+volumes:
+  mongodata:
+# Audio is stored in AWS S3 (configured via .env) — no local object store needed.
